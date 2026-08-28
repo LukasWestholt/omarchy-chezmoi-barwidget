@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.lukaswestholt.chezmoi-status",
+  "name": "Chezmoi Status",
+  "version": "1.0.0",
+  "author": "Lukas Westholt",
+  "license": "MIT",
+  "description": "Shows chezmoi dotfile sync status in the Omarchy bar, with a panel to review, diff, and apply pending changes.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Panel.qml" },
+  "barWidget": {
+    "displayName": "Chezmoi Status",
+    "description": "Indicates pending chezmoi changes and lets you review, diff, and apply them from the bar.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "center",
+    "defaults": { "refreshIntervalSec": 60 },
+    "schema": [
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "min": 5,
+        "max": 3600,
+        "step": 5,
+        "defaultValue": 60
+      }
+    ]
+  }
+}
